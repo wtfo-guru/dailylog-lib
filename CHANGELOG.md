@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.0] - 2026-12-23
 
+## Added
+
+feat: frozendict support
+
 ### Changed
 
 - poetry update reconciled a security issue urllib2 => 2.7.0 # 0.2.5-dev4

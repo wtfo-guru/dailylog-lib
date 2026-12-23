@@ -2,13 +2,17 @@
 
 import logging
 import sys
-from types import MappingProxyType
+
+if sys.version_info >= (3, 15):
+    from builtins import frozendict
+else:  # Python <= 3.14
+    from types import MappingProxyType as frozendict
 
 from dailylog_lib.cache import Cache
 
 LABEL = "label"
 WARNING = "WARNING"
-LOG_LEVELS = MappingProxyType(
+LOG_LEVELS = frozendict(
     {
         "CRITICAL": logging.CRITICAL,
         "ERROR": logging.ERROR,
