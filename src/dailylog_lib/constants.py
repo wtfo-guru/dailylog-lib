@@ -3,7 +3,7 @@
 import types
 from pathlib import Path
 
-VERSION = "0.2.5-dev12"
+VERSION = "0.3.0"
 
 HOME = Path.home()
 DEFAULTS = types.MappingProxyType(

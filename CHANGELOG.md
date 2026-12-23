@@ -6,12 +6,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.5] - 2026-05-??
+## [0.3.0] - 2026-12-23
 
 ### Changed
 
-- poetry update reconciled a security issue urllib2 => 2.7.0 # dev 4
-- use ruff instead of isort,black # dev 7
+- poetry update reconciled a security issue urllib2 => 2.7.0 # 0.2.5-dev4
+- use ruff instead of isort,black # 0.2.5-dev7
+- migrated poetry to uv project (hopefully fixing docutils security issues)
+- boiler plate support
 
 ## [0.2.4] - 2026-01-08
 
