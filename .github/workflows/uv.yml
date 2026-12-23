@@ -1,5 +1,8 @@
+# boiler_plate: workflows/github/poetry.yml
+# sync: true
+# version: 1
 ---
-name: Test uv python project
+name: Workflow uv python project
 on: [pull_request]
 
 jobs:
@@ -34,22 +37,5 @@ jobs:
 
       - name: Run checks
         run: just citest
-
-      - name: Send mail
-        uses: dawidd6/action-send-mail@v25
-        with:
-          # Required mail server address if not connection_url:
-          server_address: smtp.metaorg.com
-          # Optional whether this connection use TLS (default is true if server_port is 465)
-          secure: false
-          # Optional unsigned/invalid certificates allowance:
-          ignore_cert: true
-          # Required mail subject:
-          subject: "Run succeeded: ${{github.repository}} python: ${{ matrix.python-version }}"
-          # Optional recipients. Separate multiple addresses by a comma (possibly surrounded by whitespace):
-          to: qs5779@pm.me
-          # Required sender (supported formats: see "Supported address formats" below)
-          from: 'El Majordomo <butler@quiensabe.org>'
-          # Optional plain body:
-          body: Build job of ${{gitea.repository}} completed successfully!
 ...
+# vim: set ft=yml ts=2 sw=2 et:
