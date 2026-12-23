@@ -1,61 +1,55 @@
 [project]
 name = "dailylog-lib"
-version = "0.2.5-dev12"
+version = "0.3.0"
 description = "A minimal logger that will suppress all but first message in a specified time to screen"
-dynamic = ["classifiers"]
-authors = [
-    {name = "Quien Sabe",email = "qs5779@pm.me"}
-]
-readme = "README.md"
+authors = [{ name = "Quien Sabe", email = "qs5779@pm.me" }]
 requires-python = ">=3.11,<4.0"
-dependencies = [
-    "wtforglib (>=1.1.1,<2.0.0)"
-]
-
-[tool.poetry]
+readme = "README.md"
 classifiers = [
-  "Development Status :: 3 - Alpha",
-  "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Operating System :: POSIX :: Linux",
-  "Typing :: Typed",
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: POSIX :: Linux",
+    "Typing :: Typed",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = ["wtforglib (>=1.1.1,<2.0.0)"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.0,<3",
+    "wemake-python-styleguide>=1.6,<2",
+    "flake8-pytest-style>=2.1.0,<3",
+    "doc8>=2.0,<3",
+    "pytest>=9.0,<10",
+    "pytest-cov>=7.0,<8",
+    "darglint>=1.0,<2",
+    "pyfakefs>=6.0,<7",
+    "ruff>=0.17.0,<0.18",
+    "black>=26.0,<27",
+]
+docs = [
+    "sphinx>=9.0,<10",
+    "sphinx-autodoc-typehints>=1.24,<4.0",
+    "sphinx-mdinclude>=0.6.2,<0.7",
+    "tomli>=2.0,<3",
 ]
 
-packages = [
-    {include = "dailylog_lib", from = "src"},
-    {include = "dailylog_lib/py.typed", from = "src"}
-]
+[tool.hatch.build.targets.sdist]
+include = ["src/dailylog_lib"]
 
+[tool.hatch.build.targets.wheel]
+include = ["src/dailylog_lib"]
 
-[tool.poetry.group.dev]
-optional = true
-
-[tool.poetry.group.dev.dependencies]
-mypy = "^2.0"
-wemake-python-styleguide = "^1.6"
-flake8-pytest-style = "^2.1.0"
-doc8 = "^2.0"
-pytest = "^9.0"
-pytest-cov = "^7.0"
-darglint = "^1.0"
-pyfakefs = "^6.0"
-ruff = "^0.17.0"
-black = "^26.0"
-
-[tool.poetry.group.docs]
-optional = true
-
-[tool.poetry.group.docs.dependencies]
-sphinx = "^9.0"
-sphinx-autodoc-typehints = ">=1.24,<4.0"
-sphinx-mdinclude = "^0.6.2"
-tomli = "^2.0"
+[tool.hatch.build.targets.wheel.sources]
+"src/dailylog_lib" = "dailylog_lib"
 
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.ruff.lint]
 external = ["WPS"]
